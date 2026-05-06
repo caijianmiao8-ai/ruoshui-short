@@ -13,6 +13,8 @@
 ```
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
+# 可选:设置后,生成的短链统一用这个域名(管理界面和短链可分离)
+SHORT_DOMAIN=
 ```
 
 ## 路由

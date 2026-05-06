@@ -32,6 +32,10 @@ function validateUrl(input: unknown): string | null {
 }
 
 function buildShort(req: NextRequest, slug: string): string {
+  const shortDomain = process.env.SHORT_DOMAIN?.trim();
+  if (shortDomain) {
+    return `https://${shortDomain}/${slug}`;
+  }
   const host = req.headers.get("x-forwarded-host") || req.headers.get("host") || "ruoshui.fun";
   const proto = req.headers.get("x-forwarded-proto") || "https";
   return `${proto}://${host}/${slug}`;
