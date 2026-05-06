@@ -75,11 +75,14 @@ export default function Home() {
           <div style={{ color: "#888", fontSize: ".85rem" }}>短链接已生成</div>
           <div style={resultRowStyle}>
             <a href={result} target="_blank" rel="noreferrer" style={linkStyle}>
-              {result}
+              {result.replace(/^https?:\/\//, "")}
             </a>
             <button onClick={copy} style={smallBtnStyle}>
               {copied ? "已复制" : "复制"}
             </button>
+          </div>
+          <div style={{ color: "#666", fontSize: ".75rem", marginTop: ".5rem" }}>
+            复制内容包含 https:// 前缀,粘贴到任何场景都能识别。
           </div>
         </div>
       )}
