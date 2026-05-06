@@ -59,10 +59,10 @@ export default function Home() {
         />
         <input
           type="text"
-          placeholder="自定义短码(可选,3-32位字母数字 _-)"
+          placeholder="自定义短码(可选,1-4位字母数字 _-)"
           value={slug}
           onChange={(e) => setSlug(e.target.value)}
-          pattern="[a-zA-Z0-9_-]{3,32}"
+          pattern="[a-zA-Z0-9_-]{1,4}"
           style={inputStyle}
         />
         <button type="submit" disabled={loading || !url} style={buttonStyle}>

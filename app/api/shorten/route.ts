@@ -3,7 +3,7 @@ import { customAlphabet } from "nanoid";
 import { getSupabase } from "@/lib/supabase";
 
 const SLUG_ALPHABET = "abcdefghijkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-const generateSlug = customAlphabet(SLUG_ALPHABET, 6);
+const generateSlug = customAlphabet(SLUG_ALPHABET, 4);
 
 const RESERVED = new Set([
   "api",
@@ -15,7 +15,7 @@ const RESERVED = new Set([
   "static",
 ]);
 
-const SLUG_REGEX = /^[a-zA-Z0-9_-]{3,32}$/;
+const SLUG_REGEX = /^[a-zA-Z0-9_-]{1,4}$/;
 
 function validateUrl(input: unknown): string | null {
   if (typeof input !== "string") return null;
@@ -55,7 +55,7 @@ export async function POST(req: NextRequest) {
   if (rawSlug) {
     if (!SLUG_REGEX.test(rawSlug)) {
       return NextResponse.json(
-        { error: "短码只能包含字母数字 _-,长度 3-32" },
+        { error: "短码只能包含字母数字 _-,长度 1-4" },
         { status: 400 }
       );
     }
